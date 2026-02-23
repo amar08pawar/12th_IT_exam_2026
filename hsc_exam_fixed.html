@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HSC 12th Science IT — Practice Exam</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f5f4f0;--surface:#fff;--surface2:#f0efe9;--border:#dddbd4;--accent:#1a56db;--red:#c53030;--red-bg:#fdf0f0;--green:#2d7a3a;--green-bg:#eaf4ec;--yellow:#b7770d;--yellow-bg:#fef9ec;--blue-bg:#eef2ff;--text:#1a1a1a;--text2:#4a4a4a;--muted:#888;--shadow:0 2px 8px rgba(0,0,0,.08)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Space Grotesk',sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+
+/* WELCOME */
+#welcome{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;padding:32px 20px;background:linear-gradient(135deg,#f5f4f0,#e8e6ff)}
+.badge{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--border);border-radius:40px;padding:8px 20px;margin-bottom:28px;box-shadow:var(--shadow);font-size:13px;font-weight:600;color:var(--text2)}
+.dot{width:10px;height:10px;border-radius:50%}
+.w-title{font-size:clamp(24px,5vw,48px);font-weight:700;text-align:center;line-height:1.15;margin-bottom:8px}
+.w-title em{font-style:normal;color:var(--accent)}
+.w-sub{font-size:15px;color:var(--muted);text-align:center;margin-bottom:32px}
+.info-row{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;max-width:640px;width:100%;margin-bottom:28px}
+.ic{background:#fff;border:1px solid var(--border);border-radius:13px;padding:15px 10px;text-align:center;box-shadow:var(--shadow)}
+.ic .v{font-size:24px;font-weight:700;color:var(--accent);font-family:'JetBrains Mono',monospace}
+.ic .l{font-size:10px;color:var(--muted);margin-top:4px;text-transform:uppercase;letter-spacing:1px}
+.ch-box{background:#fff;border:1px solid var(--border);border-radius:15px;padding:20px 24px;max-width:640px;width:100%;margin-bottom:24px;box-shadow:var(--shadow)}
+.ch-box h3{font-size:11px;font-weight:600;color:var(--muted);letter-spacing:2px;text-transform:uppercase;margin-bottom:13px}
+.ch-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ch-item{display:flex;align-items:center;gap:9px;padding:8px 11px;background:var(--bg);border-radius:8px;border:1px solid var(--border);font-size:13px;font-weight:500}
+.ch-num{width:21px;height:21px;border-radius:5px;background:var(--accent);color:#fff;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.inst-box{background:var(--yellow-bg);border:1px solid #f6d860;border-radius:13px;padding:16px 20px;max-width:640px;width:100%;margin-bottom:24px}
+.inst-box h3{font-size:11px;font-weight:600;color:var(--yellow);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:11px}
+.inst-box li{font-size:12.5px;color:var(--text2);padding:3px 0 3px 15px;position:relative;line-height:1.6}
+.inst-box li::before{content:'→';position:absolute;left:0;color:var(--yellow)}
+/* NAME INPUT */
+.name-wrap{max-width:440px;width:100%;margin-bottom:20px}
+.name-label{display:block;font-size:13px;font-weight:600;color:var(--text2);margin-bottom:8px}
+.name-inp{width:100%;background:#fff;border:2px solid var(--border);border-radius:10px;color:var(--text);font-family:'Space Grotesk',sans-serif;font-size:15px;padding:11px 16px;font-weight:500;outline:none;transition:border-color .15s}
+.name-inp:focus{border-color:var(--accent)}
+.name-err{font-size:12px;color:var(--red);margin-top:5px;display:none}
+.start-btn{background:var(--accent);color:#fff;border:none;padding:14px 52px;font-family:'Space Grotesk',sans-serif;font-size:17px;font-weight:700;border-radius:12px;cursor:pointer;transition:all .2s;box-shadow:0 4px 20px rgba(26,86,219,.35);margin-bottom:32px}
+.start-btn:hover{background:#1440b0;transform:translateY(-2px)}
+/* LEADERBOARD */
+.lb-card{background:#fff;border:1px solid var(--border);border-radius:16px;overflow:hidden;max-width:640px;width:100%;box-shadow:var(--shadow)}
+.lb-hdr{display:flex;align-items:center;justify-content:space-between;padding:14px 20px;background:linear-gradient(135deg,#1e40af,#6d28d9);color:#fff}
+.lb-hdr h3{font-size:14px;font-weight:700}
+.lb-sub{font-size:11px;opacity:.75}
+.lb-refresh{background:rgba(255,255,255,.2);border:none;color:#fff;padding:5px 12px;border-radius:6px;font-size:12px;font-weight:600;cursor:pointer;font-family:'Space Grotesk',sans-serif}
+.lb-refresh:hover{background:rgba(255,255,255,.35)}
+.lb-loading{padding:28px;text-align:center;color:var(--muted);font-size:13px}
+.lb-empty{padding:28px;text-align:center;color:var(--muted);font-size:14px}
+.lb-table{width:100%;border-collapse:collapse}
+.lb-table th{background:var(--surface2);font-size:10px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--muted);padding:9px 14px;text-align:left;border-bottom:1px solid var(--border)}
+.lb-table td{padding:11px 14px;border-bottom:1px solid var(--border);font-size:13.5px;vertical-align:middle}
+.lb-table tr:last-child td{border-bottom:none}
+.lb-table tbody tr:hover td{background:var(--bg)}
+.lb-you td{background:rgba(26,86,219,.06)!important;font-weight:600}
+.you-pill{font-size:9px;font-weight:800;background:var(--accent);color:#fff;border-radius:4px;padding:1px 5px;margin-left:5px;vertical-align:middle}
+.lb-rank{font-family:'JetBrains Mono',monospace;font-size:14px;font-weight:800}
+.lb-score-val{font-family:'JetBrains Mono',monospace;font-weight:700}
+.lb-mini-bar{width:60px;height:6px;background:var(--border);border-radius:3px;overflow:hidden;display:inline-block;vertical-align:middle;margin-left:7px}
+.lb-mini-fill{height:100%;border-radius:3px}
+.lb-grade-chip{font-size:11px;font-weight:800;padding:2px 7px;border-radius:5px}
+.lb-footer{padding:9px 16px;background:var(--surface2);border-top:1px solid var(--border);font-size:11px;color:var(--muted);text-align:center}
+
+/* EXAM */
+#exam{display:none;flex-direction:column;min-height:100vh}
+.exam-hdr{background:#fff;border-bottom:2px solid var(--border);padding:10px 20px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;flex-wrap:wrap;gap:10px;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+.hl-top{font-size:10px;color:var(--muted);letter-spacing:1px;text-transform:uppercase}
+.hl-bot{font-size:15px;font-weight:700}
+.timer-wrap{background:#1a1a1a;border-radius:9px;padding:8px 20px;text-align:center}
+.timer-lbl{font-size:8px;color:rgba(255,255,255,.4);letter-spacing:2px;text-transform:uppercase}
+.timer-val{font-family:'JetBrains Mono',monospace;font-size:24px;font-weight:600;color:#fff;line-height:1}
+.timer-val.warn{color:#fbbf24}.timer-val.danger{color:#f87171}
+.hm{display:flex;gap:18px}
+.hm-item{text-align:center}
+.hm-item .hv{font-size:18px;font-weight:700;color:var(--accent);font-family:'JetBrains Mono',monospace}
+.hm-item .hl2{font-size:9px;color:var(--muted);letter-spacing:1px;text-transform:uppercase}
+.exam-body{display:grid;grid-template-columns:255px 1fr;flex:1}
+.sidebar{background:#fff;border-right:2px solid var(--border);padding:16px 13px;overflow-y:auto;position:sticky;top:60px;height:calc(100vh - 60px)}
+.sbt{font-size:10px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.sec-nav{display:flex;flex-direction:column;gap:3px;margin-bottom:16px}
+.sec-btn{padding:7px 10px;border-radius:7px;border:1px solid var(--border);background:transparent;color:var(--text2);font-family:'Space Grotesk',sans-serif;font-size:12px;font-weight:500;cursor:pointer;text-align:left;display:flex;justify-content:space-between;align-items:center;transition:all .15s}
+.sec-btn:hover{background:var(--blue-bg);border-color:var(--accent)}
+.sec-btn.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.sec-btn.active .sbadge{background:rgba(255,255,255,.25);color:#fff}
+.sbadge{font-size:10px;background:var(--bg);padding:2px 6px;border-radius:6px;color:var(--muted);font-weight:600}
+.q-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin-bottom:16px}
+.q-dot{width:32px;height:32px;border-radius:6px;border:1.5px solid var(--border);background:var(--bg);color:var(--muted);font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .12s}
+.q-dot:hover{border-color:var(--accent);color:var(--accent)}
+.q-dot.answered{background:var(--accent);border-color:var(--accent);color:#fff}
+.legend{display:flex;flex-direction:column;gap:5px;margin-bottom:13px}
+.legend-item{display:flex;align-items:center;gap:7px;font-size:11px;color:var(--muted)}
+.l-dot{width:12px;height:12px;border-radius:3px}
+.finish-btn{width:100%;background:#dc2626;color:#fff;border:none;padding:11px;font-family:'Space Grotesk',sans-serif;font-size:14px;font-weight:700;border-radius:9px;cursor:pointer;transition:background .2s}
+.finish-btn:hover{background:#b91c1c}
+.qarea{padding:26px 30px;overflow-y:auto}
+.sec-hdr{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:6px;padding-bottom:13px;border-bottom:2px solid var(--border);flex-wrap:wrap}
+.sec-tag{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--accent)}
+.sec-title{font-size:20px;font-weight:700}
+.sec-mbadge{background:var(--blue-bg);color:var(--accent);border:1px solid #c3d2f9;border-radius:20px;padding:5px 13px;font-size:13px;font-weight:700;white-space:nowrap}
+.sec-note{font-size:13px;color:var(--text2);margin-bottom:18px;padding:9px 13px;background:var(--yellow-bg);border-radius:8px;border-left:3px solid var(--yellow)}
+.qno{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:5px;background:var(--surface2);border:1px solid var(--border);font-size:11px;font-weight:700;color:var(--muted);flex-shrink:0}
+/* FITB */
+.fitb-table{width:100%;border-collapse:collapse;border-radius:11px;overflow:hidden;border:1px solid var(--border)}
+.fitb-table th{background:var(--surface2);font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);padding:10px 14px;text-align:left;border-bottom:2px solid var(--border)}
+.fitb-table td{padding:10px 14px;border-bottom:1px solid var(--border);font-size:14px;vertical-align:middle}
+.fitb-table tr:last-child td{border-bottom:none}
+.fitb-table tr:nth-child(even) td{background:rgba(0,0,0,.012)}
+.fitb-input{background:var(--bg);border:1.5px solid var(--border);border-radius:7px;color:var(--text);font-family:'Space Grotesk',sans-serif;font-size:14px;padding:7px 10px;width:100%;min-width:180px;transition:border-color .15s}
+.fitb-input:focus{outline:none;border-color:var(--accent);background:var(--blue-bg)}
+/* TF */
+.tf-list{display:flex;flex-direction:column;gap:8px}
+.tf-item{background:#fff;border:1.5px solid var(--border);border-radius:10px;padding:12px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.tf-q{font-size:14px;flex:1;min-width:200px;line-height:1.5}
+.tf-opts{display:flex;gap:7px}
+.tf-btn{padding:6px 16px;border-radius:7px;border:1.5px solid var(--border);background:transparent;color:var(--muted);font-size:13px;font-weight:600;cursor:pointer;transition:all .15s;font-family:'Space Grotesk',sans-serif}
+.tf-btn.sel-t{background:var(--green-bg);border-color:var(--green);color:var(--green)}
+.tf-btn.sel-f{background:var(--red-bg);border-color:var(--red);color:var(--red)}
+/* MCQ */
+.mcq-list{display:flex;flex-direction:column;gap:16px}
+.mcq-item{background:#fff;border:1.5px solid var(--border);border-radius:12px;padding:16px 18px}
+.mcq-q{font-size:14px;margin-bottom:12px;line-height:1.6;display:flex;gap:8px}
+.mcq-qn{font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:700;color:var(--accent);flex-shrink:0;margin-top:2px}
+.mcq-opts{display:flex;flex-direction:column;gap:6px;padding-left:18px}
+.mcq-opt{display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:8px;border:1.5px solid var(--border);background:var(--bg);cursor:pointer;transition:all .15s;font-size:13.5px}
+.mcq-opt:hover{border-color:var(--accent);background:var(--blue-bg)}
+.mcq-opt.selected{border-color:var(--accent);background:var(--blue-bg);font-weight:600}
+.mcq-opt input{accent-color:var(--accent);width:15px;height:15px;flex-shrink:0;cursor:pointer}
+.multi-note{display:inline-flex;font-size:11px;font-weight:600;color:var(--accent);background:var(--blue-bg);padding:3px 10px;border-radius:6px;margin-bottom:12px}
+/* MATCH */
+.match-wrap{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.match-col h4{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:9px}
+.match-row{background:#fff;border:1.5px solid var(--border);border-radius:8px;padding:10px 12px;margin-bottom:6px;display:flex;align-items:center;gap:8px;font-size:13.5px}
+.mkey{font-family:'JetBrains Mono',monospace;font-size:15px;font-weight:700;color:var(--accent);min-width:20px}
+.m-sel{background:var(--bg);border:1.5px solid var(--border);border-radius:6px;color:var(--text);padding:4px 8px;font-size:13px;cursor:pointer;margin-left:auto;font-family:'Space Grotesk',sans-serif;outline:none}
+.m-sel:focus{border-color:var(--accent)}
+/* SHORT */
+.sa-list{display:flex;flex-direction:column;gap:14px}
+.sa-item{background:#fff;border:1.5px solid var(--border);border-radius:12px;padding:16px 18px}
+.sa-q{font-size:14px;margin-bottom:10px;line-height:1.6;display:flex;gap:8px}
+.sa-ta{width:100%;background:var(--bg);border:1.5px solid var(--border);border-radius:8px;color:var(--text);font-family:'Space Grotesk',sans-serif;font-size:14px;padding:10px 12px;resize:vertical;min-height:80px;line-height:1.6;outline:none;transition:border-color .15s}
+.sa-ta:focus{border-color:var(--accent)}
+/* PROGRAM */
+.prog-or{display:flex;align-items:center;gap:13px;margin:18px 0}
+.prog-or::before,.prog-or::after{content:'';flex:1;height:2px;background:var(--border)}
+.prog-or span{font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;color:var(--muted);background:var(--bg);padding:3px 13px;border:1.5px solid var(--border);border-radius:20px}
+.prog-item{background:#fff;border:1.5px solid var(--border);border-radius:12px;overflow:hidden;margin-bottom:5px}
+.prog-hdr{display:flex;align-items:flex-start;gap:10px;padding:13px 16px;background:var(--surface2);border-bottom:1.5px solid var(--border);cursor:pointer}
+.prog-radio{width:16px;height:16px;accent-color:var(--accent);flex-shrink:0;margin-top:3px;cursor:pointer}
+.prog-q-text{font-size:14px;font-weight:500;line-height:1.55;flex:1}
+.prog-hints{display:flex;gap:9px;padding:10px 16px;flex-wrap:wrap;border-bottom:1px solid var(--border);background:rgba(0,0,0,.02)}
+.prog-hint{font-size:12px;padding:6px 10px;border-radius:6px;flex:1;min-width:160px;line-height:1.5}
+.hint-b{background:var(--blue-bg);color:#1e40af;border-left:3px solid var(--accent)}
+.hint-g{background:var(--green-bg);color:#166534;border-left:3px solid var(--green)}
+.editor-bar{background:#1e1e2e;padding:7px 14px;display:flex;align-items:center;justify-content:space-between}
+.editor-lang{font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase}
+.editor-btns{display:flex;gap:6px}
+.ebtn{font-family:'Space Grotesk',sans-serif;font-size:11px;font-weight:600;padding:3px 10px;border-radius:5px;cursor:pointer;border:1px solid rgba(255,255,255,.15)}
+.ebtn-g{background:rgba(166,227,161,.15);color:#a6e3a1}
+.ebtn-r{background:rgba(248,81,73,.15);color:#f38ba8}
+.prog-ta{width:100%;background:#1e1e2e;border:none;outline:none;color:#cdd6f4;font-family:'JetBrains Mono',monospace;font-size:13px;padding:14px 16px;resize:vertical;min-height:220px;line-height:1.7;tab-size:2;display:block}
+.prog-ta:focus{background:#181825}
+.prog-marks{display:flex;gap:7px;padding:9px 14px;border-top:1px solid var(--border);flex-wrap:wrap}
+.prog-mark{font-size:11px;background:var(--bg);border:1px solid var(--border);border-radius:5px;padding:2px 8px;color:var(--muted)}
+/* OVERLAY */
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:999;display:none;align-items:center;justify-content:center;padding:20px}
+.overlay.show{display:flex}
+.model-box{background:#1e1e2e;border-radius:13px;max-width:680px;width:100%;max-height:80vh;overflow:hidden;display:flex;flex-direction:column;border:1.5px solid rgba(255,255,255,.1)}
+.model-hdr{display:flex;align-items:center;justify-content:space-between;padding:12px 17px;background:#181825;border-bottom:1px solid rgba(255,255,255,.1)}
+.model-hdr h3{font-size:13px;font-weight:700;color:#cdd6f4}
+.model-close{background:rgba(248,81,73,.2);border:none;color:#f38ba8;width:26px;height:26px;border-radius:6px;cursor:pointer;font-size:14px}
+.model-code{font-family:'JetBrains Mono',monospace;font-size:12.5px;color:#cdd6f4;padding:16px;overflow-y:auto;flex:1;white-space:pre;line-height:1.7}
+/* NAV */
+.nav-row{display:flex;justify-content:space-between;margin-top:24px;padding-top:16px;border-top:2px solid var(--border)}
+.nav-btn{padding:10px 24px;border-radius:9px;border:1.5px solid var(--border);background:transparent;color:var(--text2);font-family:'Space Grotesk',sans-serif;font-size:14px;font-weight:600;cursor:pointer;transition:all .15s}
+.nav-btn:hover{border-color:var(--accent);color:var(--accent);background:var(--blue-bg)}
+.nav-btn.primary{background:var(--accent);color:#fff;border-color:var(--accent);box-shadow:0 3px 12px rgba(26,86,219,.3)}
+.nav-btn.primary:hover{background:#1440b0}
+/* RESULT */
+#result{display:none;min-height:100vh;padding:32px 20px;background:linear-gradient(135deg,#f5f4f0,#e8e6ff)}
+.res-page{max-width:800px;margin:0 auto}
+.scorecard{background:#fff;border:1.5px solid var(--border);border-radius:20px;padding:30px;text-align:center;box-shadow:0 8px 36px rgba(0,0,0,.1);margin-bottom:20px}
+.sc-title{font-size:10px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.sc-school{font-size:14px;font-weight:600;color:var(--text2);margin-bottom:16px}
+.sc-hero{display:flex;align-items:center;justify-content:center;gap:6px;margin-bottom:4px}
+.sc-num{font-family:'JetBrains Mono',monospace;font-size:72px;font-weight:700;line-height:1}
+.sc-denom{font-family:'JetBrains Mono',monospace;font-size:24px;color:var(--muted);align-self:flex-end;padding-bottom:8px}
+.sc-sub{font-size:12px;color:var(--muted);margin-bottom:16px}
+/* MAIN BAR */
+.main-bar-wrap{margin-bottom:20px}
+.bar-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.bar-lbl{font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:1px}
+.bar-pct{font-family:'JetBrains Mono',monospace;font-size:14px;font-weight:700}
+.bar-track{width:100%;height:22px;background:var(--surface2);border-radius:100px;border:1.5px solid var(--border);overflow:hidden}
+.bar-fill{height:100%;border-radius:100px;width:0%;transition:width 1.4s cubic-bezier(.22,1,.36,1);display:flex;align-items:center;justify-content:flex-end;padding-right:11px}
+.bar-inner{font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;color:rgba(255,255,255,.9);white-space:nowrap}
+/* STATS */
+.sc-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px}
+.sc-stat{background:var(--bg);border:1.5px solid var(--border);border-radius:10px;padding:13px 8px;text-align:center}
+.sc-stat .sv{font-family:'JetBrains Mono',monospace;font-size:22px;font-weight:700}
+.sc-stat .sl{font-size:10px;color:var(--muted);margin-top:4px;text-transform:uppercase;letter-spacing:1px}
+.grade-badge{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:44px;font-weight:700;padding:8px 32px;border-radius:12px;margin-bottom:7px}
+.sc-note{font-size:12px;background:var(--yellow-bg);color:var(--yellow);padding:9px 14px;border-radius:8px;margin-bottom:16px;line-height:1.6}
+.restart-btn{background:var(--accent);color:#fff;border:none;padding:11px 36px;font-family:'Space Grotesk',sans-serif;font-size:15px;font-weight:700;border-radius:11px;cursor:pointer;transition:all .2s;box-shadow:0 4px 16px rgba(26,86,219,.3)}
+.restart-btn:hover{background:#1440b0;transform:translateY(-2px)}
+/* RES CARDS */
+.res-card{background:#fff;border:1.5px solid var(--border);border-radius:15px;overflow:hidden;margin-bottom:18px;box-shadow:var(--shadow)}
+.res-card-hdr{background:var(--surface2);padding:12px 18px;display:flex;align-items:center;justify-content:space-between;border-bottom:1.5px solid var(--border)}
+.res-card-hdr h3{font-size:13px;font-weight:700}
+.res-card-hdr span{font-size:12px;color:var(--muted)}
+/* SEC BARS */
+.sec-bars-wrap{padding:18px 20px}
+.sbi{margin-bottom:14px}
+.sbi:last-child{margin-bottom:0}
+.sbi-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:5px}
+.sbi-name{font-size:13px;font-weight:600;color:var(--text2)}
+.sbi-score{font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:700}
+.sbi-track{width:100%;height:12px;background:var(--surface2);border-radius:100px;border:1px solid var(--border);overflow:hidden}
+.sbi-fill{height:100%;border-radius:100px;width:0%;transition:width 1.1s cubic-bezier(.22,1,.36,1)}
+/* TABLE */
+.smc-table{width:100%;border-collapse:collapse}
+.smc-table th{background:var(--bg);font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--muted);padding:9px 14px;text-align:left;border-bottom:1px solid var(--border)}
+.smc-table td{padding:10px 14px;border-bottom:1px solid var(--border);font-size:13px;vertical-align:middle}
+.smc-table tr:last-child td{border-bottom:none}
+.smc-table tr:hover td{background:var(--bg)}
+.bsm{width:80px;height:7px;background:var(--border);border-radius:3px;overflow:hidden;display:inline-block}
+.bsmf{height:100%;border-radius:3px}
+.chip{display:inline-flex;align-items:center;font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;padding:3px 10px;border-radius:6px}
+.cg{background:var(--green-bg);color:var(--green)}.cr{background:var(--red-bg);color:var(--red)}.cy{background:var(--yellow-bg);color:var(--yellow)}.cb{background:var(--blue-bg);color:var(--accent)}
+.tag{font-size:10px;padding:2px 6px;border-radius:4px;font-weight:700}
+.tag-a{background:var(--blue-bg);color:var(--accent)}.tag-m{background:var(--yellow-bg);color:var(--yellow)}
+/* REVIEW */
+.rev-card{background:#fff;border:1.5px solid var(--border);border-radius:13px;overflow:hidden;margin-bottom:14px;box-shadow:var(--shadow)}
+.rev-hdr{padding:12px 16px;background:var(--surface2);border-bottom:1.5px solid var(--border);display:flex;align-items:center;justify-content:space-between;cursor:pointer;user-select:none}
+.rev-hdr:hover{background:#e8e7e1}
+.rev-hdr h3{font-size:13px;font-weight:700}
+.chev{font-size:11px;transition:transform .2s;color:var(--muted)}
+.rev-body{display:none}
+.rev-body.open{display:block}
+.rq-row{display:grid;grid-template-columns:24px 1fr auto;gap:10px;align-items:start;padding:11px 14px;border-bottom:1px solid var(--border);font-size:13px}
+.rq-row:last-child{border-bottom:none}
+.rq-row.correct{background:rgba(45,122,58,.04)}.rq-row.wrong{background:rgba(197,48,48,.04)}.rq-row.skipped{background:rgba(0,0,0,.02)}
+.rq-num{font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;color:var(--muted);padding-top:2px}
+.rq-qt{line-height:1.5;margin-bottom:4px}
+.rq-ans{font-size:12px}
+.ans-ok{color:var(--green);font-weight:600}.ans-bad{color:var(--red)}
+.rq-badge{font-size:11px;font-weight:700;padding:3px 9px;border-radius:6px;flex-shrink:0;white-space:nowrap}
+.bc{background:var(--green-bg);color:var(--green)}.bw{background:var(--red-bg);color:var(--red)}.bs{background:var(--surface2);color:var(--muted)}
+@media(max-width:768px){
+  .exam-body{grid-template-columns:1fr}.sidebar{position:static;height:auto;max-height:200px}
+  .qarea{padding:16px 13px}.match-wrap{grid-template-columns:1fr}
+  .info-row,.sc-stats{grid-template-columns:repeat(2,1fr)}.ch-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- WELCOME -->
+<div id="welcome">
+  <div class="badge">
+    <div class="dot" style="background:#1a56db"></div>
+    <div class="dot" style="background:#f97316"></div>
+    <div class="dot" style="background:#2d7a3a"></div>
+    Maharashtra State Board — MSBSHSE
+  </div>
+  <h1 class="w-title">12th Science — <em>Information Technology</em></h1>
+  <p class="w-sub">Subject Code: 97 &nbsp;|&nbsp; Full Practice Paper as per Board Pattern</p>
+  <div class="info-row">
+    <div class="ic"><div class="v">80</div><div class="l">Total Marks</div></div>
+    <div class="ic"><div class="v">3 Hrs</div><div class="l">Duration</div></div>
+    <div class="ic"><div class="v">6</div><div class="l">Chapters</div></div>
+    <div class="ic"><div class="v">9</div><div class="l">Sections</div></div>
+  </div>
+  <div class="ch-box">
+    <h3>Syllabus Chapters</h3>
+    <div class="ch-grid">
+      <div class="ch-item"><span class="ch-num">1</span>Advanced Web Designing</div>
+      <div class="ch-item"><span class="ch-num">2</span>Introduction to SEO</div>
+      <div class="ch-item"><span class="ch-num">3</span>Advanced JavaScript</div>
+      <div class="ch-item"><span class="ch-num">4</span>Emerging Technologies</div>
+      <div class="ch-item"><span class="ch-num">5</span>Server-Side Scripting (PHP)</div>
+      <div class="ch-item"><span class="ch-num">6</span>E-Commerce &amp; E-Governance</div>
+    </div>
+  </div>
+  <div class="inst-box">
+    <h3>Paper Pattern</h3>
+    <ul>
+      <li>Q1 – Fill in the Blanks (10 marks, 1 each)</li>
+      <li>Q2 – True or False (10 marks, 1 each)</li>
+      <li>Q3 – Single Correct MCQ (10 marks, 1 each)</li>
+      <li>Q4 – Double Correct MCQ (10 marks, 2 each — select 2 options)</li>
+      <li>Q5 – Triple Correct MCQ (6 marks, 2 each — select 3 options)</li>
+      <li>Q6 – Match the Following (5 marks)</li>
+      <li>Q7 – Answer Briefly: Any 5 from 8 (10 marks, 2 each)</li>
+      <li>Q8A – Write HTML Program: Any 1 from 2 (5 marks)</li>
+      <li>Q8B – Write JavaScript Program: Any 1 from 2 (5 marks)</li>
+    </ul>
+  </div>
+  <div class="name-wrap">
+    <label class="name-label">✏️ Enter your name to begin:</label>
+    <input class="name-inp" id="sname" type="text" placeholder="e.g. Priya Sharma" maxlength="40" onkeydown="if(event.key==='Enter')doStart()">
+    <div class="name-err" id="name-err">⚠ Please enter your name before starting.</div>
+  </div>
+  <button class="start-btn" onclick="doStart()">▶ Start Exam</button>
+  <div class="lb-card">
+    <div class="lb-hdr">
+      <div><h3>🏆 Class Leaderboard</h3><div class="lb-sub" id="lb-count-w">Loading…</div></div>
+      <button class="lb-refresh" onclick="loadLB('lb-w',null)">↻ Refresh</button>
+    </div>
+    <div id="lb-w"><div class="lb-loading">⏳ Loading scores…</div></div>
+    <div class="lb-footer">🌐 Shared — all students can see this</div>
+  </div>
+</div>
+
+<!-- EXAM -->
+<div id="exam">
+  <div class="exam-hdr">
+    <div><div class="hl-top">HSC Science · Subject 97</div><div class="hl-bot">IT Practice Paper</div></div>
+    <div class="timer-wrap"><div class="timer-lbl">Time Left</div><div class="timer-val" id="timer">03:00:00</div></div>
+    <div class="hm">
+      <div class="hm-item"><div class="hv" id="ans-count">0</div><div class="hl2">Answered</div></div>
+      <div class="hm-item"><div class="hv">80</div><div class="hl2">Total Marks</div></div>
+    </div>
+  </div>
+  <div class="exam-body">
+    <div class="sidebar">
+      <div class="sbt">Sections</div>
+      <div class="sec-nav" id="sec-nav"></div>
+      <div class="sbt">Questions</div>
+      <div class="q-grid" id="q-grid"></div>
+      <div class="legend">
+        <div class="legend-item"><div class="l-dot" style="background:var(--accent)"></div>Answered</div>
+        <div class="legend-item"><div class="l-dot" style="background:var(--bg);border:1.5px solid var(--border)"></div>Unanswered</div>
+      </div>
+      <button class="finish-btn" onclick="doFinish()">✔ Submit Exam</button>
+    </div>
+    <div class="qarea" id="qarea"></div>
+  </div>
+</div>
+
+<!-- MODEL OVERLAY -->
+<div class="overlay" id="overlay" onclick="if(event.target===this)closeModel()">
+  <div class="model-box">
+    <div class="model-hdr"><h3>📋 Model Answer</h3><button class="model-close" onclick="closeModel()">✕</button></div>
+    <pre class="model-code" id="model-content"></pre>
+  </div>
+</div>
+
+<!-- RESULT -->
+<div id="result">
+  <div class="res-page">
+    <div class="scorecard">
+      <div class="sc-title">Maharashtra State Board — HSC Science</div>
+      <div class="sc-school">Information Technology (Code: 97) — Practice Exam Result</div>
+      <div class="sc-hero"><div class="sc-num" id="res-num">--</div><div class="sc-denom">/41</div></div>
+      <div class="sc-sub">Auto-gradable marks (Q1–Q6) &nbsp;|&nbsp; Q7, Q8A &amp; Q8B need teacher evaluation</div>
+      <div class="main-bar-wrap">
+        <div class="bar-row"><span class="bar-lbl">Score (Q1–Q6)</span><span class="bar-pct" id="res-pct-lbl">0%</span></div>
+        <div class="bar-track"><div class="bar-fill" id="main-bar"><span class="bar-inner" id="main-bar-txt">0/41</span></div></div>
+      </div>
+      <div class="sc-stats">
+        <div class="sc-stat"><div class="sv" id="res-pct">--</div><div class="sl">Percentage</div></div>
+        <div class="sc-stat"><div class="sv" id="res-correct" style="color:var(--green)">--</div><div class="sl">Correct</div></div>
+        <div class="sc-stat"><div class="sv" id="res-wrong" style="color:var(--red)">--</div><div class="sl">Wrong</div></div>
+        <div class="sc-stat"><div class="sv" id="res-skip" style="color:var(--muted)">--</div><div class="sl">Skipped</div></div>
+      </div>
+      <div class="grade-badge" id="res-grade">--</div>
+      <div id="res-grade-lbl" style="font-size:13px;color:var(--muted);margin-bottom:16px"></div>
+      <div class="sc-note">⚠ Q7 (10 marks), Q8A (5 marks) &amp; Q8B (5 marks) need teacher evaluation. Total paper = 80 marks.</div>
+      <button class="restart-btn" onclick="location.reload()">🔄 Retake Exam</button>
+    </div>
+
+    <!-- LEADERBOARD IN RESULT -->
+    <div class="res-card">
+      <div class="res-card-hdr">
+        <h3>🏆 Class Leaderboard</h3>
+        <div style="display:flex;align-items:center;gap:10px">
+          <span id="lb-count-r" style="font-size:12px;color:var(--muted)"></span>
+          <button class="lb-refresh" style="background:var(--accent);color:#fff;border:none;padding:5px 12px;border-radius:6px;font-size:12px;font-weight:600;cursor:pointer" onclick="loadLB('lb-r',window._studentName)">↻ Refresh</button>
+        </div>
+      </div>
+      <div id="lb-r"><div class="lb-loading">⏳ Saving your score…</div></div>
+      <div class="lb-footer">🌐 Shared leaderboard · Your row is highlighted in blue</div>
+    </div>
+
+    <!-- SEC BARS -->
+    <div class="res-card">
+      <div class="res-card-hdr"><h3>📈 Section-wise Score Bars</h3><span>Q1–Q6 only</span></div>
+      <div class="sec-bars-wrap" id="sec-bars"></div>
+    </div>
+
+    <!-- TABLE -->
+    <div class="res-card">
+      <div class="res-card-hdr"><h3>📊 Detailed Marks</h3><span>All sections</span></div>
+      <table class="smc-table">
+        <thead><tr><th>Section</th><th>Type</th><th>Max</th><th>Score</th><th>Bar</th><th>Details</th></tr></thead>
+        <tbody id="smc-body"></tbody>
+        <tfoot><tr style="background:var(--surface2)">
+          <td colspan="3" style="font-weight:700;padding:12px 14px">Total (Auto Q1–Q6)</td>
+          <td><span class="chip cb" id="smc-total">--/41</span></td><td></td><td></td>
+        </tr></tfoot>
+      </table>
+    </div>
+
+    <!-- REVIEW -->
+    <div id="review-secs"></div>
+  </div>
+</div>
+
+<script>
+// ═══════════════════════════════════════
+// DATA
+// ═══════════════════════════════════════
+const SECS=[
+  {id:'q1',title:'Fill in the Blanks',marks:10,type:'fitb',questions:[
+    {q:'The <code>&lt;!DOCTYPE html&gt;</code> declaration defines the ________ of the HTML document.',ans:'document type'},
+    {q:'The <code>&lt;iframe&gt;</code> element creates an ________ frame within a webpage.',ans:'inline'},
+    {q:'In CSS, the ________ property is used to position an element.',ans:'position'},
+    {q:'________ is the process of optimizing a website to rank higher in search engine results.',ans:'SEO'},
+    {q:'In JavaScript, the ________ method selects an HTML element by its ID.',ans:'getElementById'},
+    {q:'IoT stands for ________.',ans:'Internet of Things'},
+    {q:'In PHP, the ________ superglobal collects form data sent via POST.',ans:'$_POST'},
+    {q:'________ commerce refers to business transactions conducted electronically.',ans:'E'},
+    {q:'G2C in E-Governance stands for Government to ________.',ans:'Citizen'},
+    {q:'5G is the ________ generation of mobile network technology.',ans:'fifth'}
+  ]},
+  {id:'q2',title:'True or False',marks:10,type:'tf',questions:[
+    {q:'HTML stands for Hyper Text Markup Language.',ans:true},
+    {q:'The src attribute specifies the address of the document to embed in &lt;iframe&gt;.',ans:true},
+    {q:'CSS float property defines the stack order of an element.',ans:false},
+    {q:'SEO stands for Search Engine Optimization.',ans:true},
+    {q:'innerHTML returns text content only, not HTML tags.',ans:false},
+    {q:'Cloud computing provides on-demand access to computing resources over the internet.',ans:true},
+    {q:'PHP is a client-side scripting language.',ans:false},
+    {q:'E-Commerce setup costs are very low compared to traditional commerce.',ans:true},
+    {q:'Artificial Intelligence enables machines to simulate human intelligence.',ans:true},
+    {q:'G2B in E-Governance stands for Government to Business.',ans:true}
+  ]},
+  {id:'q3',title:'Single Correct MCQ',marks:10,type:'mcq-single',questions:[
+    {q:'Which HTML tag creates an inline frame?',opts:['&lt;frame&gt;','&lt;iframe&gt;','&lt;frameset&gt;','&lt;embed&gt;'],ans:1},
+    {q:'Which CSS property controls transparency?',opts:['transparency','visibility','opacity','display'],ans:2},
+    {q:'What does SEO help achieve?',opts:['Faster loading','Higher search ranking','Better graphics','More storage'],ans:1},
+    {q:'Which keyword declares a block-scoped variable in JavaScript?',opts:['var','int','let','global'],ans:2},
+    {q:'Which is NOT a feature of Cloud Computing?',opts:['On-demand self-service','Broad network access','Limited resource pooling','Measured service'],ans:2},
+    {q:'What does PHP stand for?',opts:['PHP: Hypertext Preprocessor','Professional Hypertext Processor','Programming Hyperlink Page','Public HTML Preprocessor'],ans:0},
+    {q:'Which E-Commerce type is business to consumer?',opts:['B2B','C2C','B2C','G2C'],ans:2},
+    {q:'Which tag embeds audio in HTML5?',opts:['&lt;sound&gt;','&lt;music&gt;','&lt;audio&gt;','&lt;media&gt;'],ans:2},
+    {q:'What is Artificial Intelligence?',opts:['A programming language','Simulation of human intelligence','A type of hardware','A network protocol'],ans:1},
+    {q:'Which PHP function connects to MySQL?',opts:['mysql_connect()','mysqli_connect()','db_connect()','php_connect()'],ans:1}
+  ]},
+  {id:'q4',title:'Double Correct MCQ',marks:10,type:'mcq-double',note:'Select exactly 2 correct options per question. (2 marks each)',questions:[
+    {q:'Which are valid CSS positioning values?',opts:['absolute','gradient','relative','transparent'],ans:[0,2]},
+    {q:'Which are valid HTML5 input types?',opts:['date','paragraph','color','textbox'],ans:[0,2]},
+    {q:'Which are key factors for On-Page SEO?',opts:['Meta tags','Server hardware cost','Keyword optimization','Number of employees'],ans:[0,2]},
+    {q:'Which are Cloud Computing deployment models?',opts:['Public Cloud','Paper Cloud','Private Cloud','Manual Cloud'],ans:[0,2]},
+    {q:'Which are valid PHP data types?',opts:['Integer','Pixel','String','Column'],ans:[0,2]}
+  ]},
+  {id:'q5',title:'Triple Correct MCQ',marks:6,type:'mcq-triple',note:'Select exactly 3 correct options per question. (2 marks each)',questions:[
+    {q:'Which are features of E-Commerce?',opts:['Available 24×7','Physical shop required','Online payment','Wider market reach','Limited to one city'],ans:[0,2,3]},
+    {q:'Which are types of E-Governance?',opts:['G2C','G2B','G2G','X2Y','P2Q'],ans:[0,1,2]},
+    {q:'Which are Emerging Technologies in 12th IT syllabus?',opts:['Internet of Things','Telegraph','Artificial Intelligence','5G Networks','Steam Engine'],ans:[0,2,3]}
+  ]},
+  {id:'q6',title:'Match the Following',marks:5,type:'match',
+    colA:['JavaScript','PHP','Cloud Computing','SEO','IoT'],
+    colB:['1. Connecting physical devices to the internet','2. Optimizing websites for search engines','3. On-demand computing resources over internet','4. Server-side scripting language','5. Client-side scripting language'],
+    ans:[4,3,2,1,0]
+  },
+  {id:'q7',title:'Answer the Following (Any 5)',marks:10,type:'short',note:'Attempt any FIVE questions. 2 marks each.',questions:[
+    {q:'What is the purpose of the &lt;meta&gt; tag in HTML? Give two examples.'},
+    {q:'Differentiate between On-Page SEO and Off-Page SEO with one example each.'},
+    {q:'What is a JavaScript function? Write its syntax with an example.'},
+    {q:'What is Cloud Computing? State any two advantages.'},
+    {q:'What is the difference between GET and POST methods in PHP?'},
+    {q:'What is E-Commerce? Write any two advantages.'},
+    {q:'Explain G2C and G2B types of E-Governance with examples.'},
+    {q:'What is IoT? Give two real-life applications.'}
+  ]},
+  {id:'q8a',title:'Write a Program — HTML',marks:5,type:'program',lang:'html',note:'Attempt any ONE of the following. (5 marks)',questions:[
+    {q:'Write an HTML program to create a Student Registration Form with fields: Name, Roll No., Class, and a Submit button.',
+     hint:'Use &lt;form&gt;, &lt;input&gt;, &lt;label&gt;, &lt;button&gt; tags with name attributes.',
+     output:'A form with labelled fields for Name, Roll No., Class and a Submit button.',
+     model:`<!DOCTYPE html>\n<html>\n<head>\n  <title>Student Registration</title>\n</head>\n<body>\n  <h2>Student Registration Form</h2>\n  <form action="" method="post">\n    <label>Name:</label><br>\n    <input type="text" name="name" /><br><br>\n    <label>Roll No.:</label><br>\n    <input type="number" name="rollno" /><br><br>\n    <label>Class:</label><br>\n    <input type="text" name="class" /><br><br>\n    <button type="submit">Submit</button>\n  </form>\n</body>\n</html>`},
+    {q:'Write an HTML program to embed a YouTube video using &lt;iframe&gt; and add an audio player using &lt;audio&gt; with controls.',
+     hint:'Use &lt;iframe src="..."&gt; for video and &lt;audio controls&gt;&lt;source&gt;&lt;/audio&gt; for audio.',
+     output:'A page with an embedded iframe video and an audio player with controls.',
+     model:`<!DOCTYPE html>\n<html>\n<head>\n  <title>Media Page</title>\n</head>\n<body>\n  <h2>Embedded Video</h2>\n  <iframe width="560" height="315"\n    src="https://www.youtube.com/embed/dQw4w9WgXcQ"\n    frameborder="0" allowfullscreen></iframe>\n\n  <h2>Audio Player</h2>\n  <audio controls>\n    <source src="audio.mp3" type="audio/mpeg">\n    Your browser does not support audio.\n  </audio>\n</body>\n</html>`}
+  ]},
+  {id:'q8b',title:'Write a Program — JavaScript',marks:5,type:'program',lang:'javascript',note:'Attempt any ONE of the following. (5 marks)',questions:[
+    {q:'Write a JavaScript program to accept two numbers using prompt() and display their sum, difference, product and quotient using alert().',
+     hint:'Use prompt() to get input, parseInt() to convert, alert() to display.',
+     output:'Four alert boxes showing Sum, Difference, Product, Quotient.',
+     model:`<script>\n  var a = parseInt(prompt("Enter first number:"));\n  var b = parseInt(prompt("Enter second number:"));\n  alert("Sum = " + (a + b));\n  alert("Difference = " + (a - b));\n  alert("Product = " + (a * b));\n  alert("Quotient = " + (a / b));\n<\/script>`},
+    {q:'Write a JavaScript program to validate a form — check that Name is not empty and Age is between 1 and 100.',
+     hint:'Use document.getElementById(), isNaN() and if-else conditions.',
+     output:'Alert messages for empty name, invalid age, or success.',
+     model:`function validateForm() {\n  var name = document.getElementById("name").value;\n  var age = parseInt(document.getElementById("age").value);\n  if (name === "") {\n    alert("Name cannot be empty!");\n    return false;\n  }\n  if (isNaN(age) || age < 1 || age > 100) {\n    alert("Enter a valid age between 1 and 100!");\n    return false;\n  }\n  alert("Form submitted successfully!");\n  return true;\n}`}
+  ]}
+];
+
+// ═══════════════════════════════════════
+// STATE
+// ═══════════════════════════════════════
+let curSec=0, ANS={}, totalSec=10800, timerID=null;
+window._studentName='';
+
+// ═══════════════════════════════════════
+// LEADERBOARD
+// ═══════════════════════════════════════
+const LB_KEY='hsc-it-lb-v2';
+function gcol(g){return['O','A+','A'].includes(g)?{bg:'var(--green-bg)',c:'var(--green)'}:['B+','B'].includes(g)?{bg:'var(--blue-bg)',c:'var(--accent)'}:{bg:'var(--yellow-bg)',c:'var(--yellow)'};}
+function scol(p){return p>=60?'#2d7a3a':p>=40?'#b7770d':'#c53030';}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+
+// Storage helpers — work in claude.ai (window.storage) AND as local file (localStorage)
+async function storageGet(key,shared){
+  try{
+    if(window.storage&&typeof window.storage.get==='function'){
+      const r=await window.storage.get(key,shared);return r?r.value:null;
+    }
+  }catch(e){}
+  try{return localStorage.getItem(key);}catch(e){return null;}
+}
+async function storageSet(key,val,shared){
+  try{
+    if(window.storage&&typeof window.storage.set==='function'){
+      await window.storage.set(key,val,shared);return;
+    }
+  }catch(e){}
+  try{localStorage.setItem(key,val);}catch(e){}
+}
+async function getLB(){try{const r=await storageGet(LB_KEY,true);return r?JSON.parse(r):[]}catch(e){return[];}}
+async function saveLB(name,score,pct,grade){
+  let sc=await getLB();
+  const e={name,score,pct,grade,total:41,date:new Date().toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'}),ts:Date.now()};
+  const i=sc.findIndex(s=>s.name.toLowerCase()===name.toLowerCase());
+  if(i>=0){if(score>=sc[i].score)sc[i]=e;}else sc.push(e);
+  sc.sort((a,b)=>b.score-a.score||b.pct-a.pct);
+  await storageSet(LB_KEY,JSON.stringify(sc),true);
+  return sc;
+}
+function renderLB(containerId,scores,me,countId){
+  if(countId){const el=document.getElementById(countId);if(el)el.textContent=scores.length+' student'+(scores.length!==1?'s':'');}
+  const el=document.getElementById(containerId);if(!el)return;
+  if(!scores.length){el.innerHTML='<div class="lb-empty">📭 No scores yet — be the first!</div>';return;}
+  const medals=['🥇','🥈','🥉'];
+  const rows=scores.slice(0,30).map((s,i)=>{
+    const you=me&&s.name.toLowerCase()===me.toLowerCase();
+    const gc=gcol(s.grade),sc=scol(s.pct);
+    return `<tr class="${you?'lb-you':''}">
+      <td><span class="lb-rank">${i<3?medals[i]:'#'+(i+1)}</span></td>
+      <td class="lb-name-cell">${esc(s.name)}${you?'<span class="you-pill">YOU</span>':''}</td>
+      <td><span class="lb-score-val" style="color:${sc}">${s.score}/${s.total}</span>
+        <div class="lb-mini-bar"><div class="lb-mini-fill" style="width:${s.pct}%;background:${sc}"></div></div></td>
+      <td style="font-size:12.5px;font-family:'JetBrains Mono',monospace">${s.pct}%</td>
+      <td><span class="lb-grade-chip" style="background:${gc.bg};color:${gc.c}">${s.grade}</span></td>
+      <td style="font-size:11px;color:var(--muted)">${s.date}</td>
+    </tr>`;
+  }).join('');
+  el.innerHTML=`<table class="lb-table"><thead><tr><th>Rank</th><th>Name</th><th>Score</th><th>%</th><th>Grade</th><th>Date</th></tr></thead><tbody>${rows}</tbody></table>`;
+}
+async function loadLB(containerId,me){
+  const el=document.getElementById(containerId);if(el)el.innerHTML='<div class="lb-loading">⏳ Loading…</div>';
+  const sc=await getLB();
+  const countId=containerId==='lb-w'?'lb-count-w':'lb-count-r';
+  renderLB(containerId,sc,me,countId);
+}
+window.addEventListener('load',()=>loadLB('lb-w',null));
+
+// ═══════════════════════════════════════
+// START
+// ═══════════════════════════════════════
+function doStart(){
+  const inp=document.getElementById('sname'),err=document.getElementById('name-err');
+  const name=inp?inp.value.trim():'';
+  if(!name){if(err)err.style.display='block';if(inp)inp.focus();return;}
+  if(err)err.style.display='none';
+  window._studentName=name;
+  document.getElementById('welcome').style.display='none';
+  document.getElementById('exam').style.display='flex';
+  buildSidebar();renderSection(0);startTimer();
+}
+function startTimer(){
+  updateTimer();
+  timerID=setInterval(()=>{totalSec--;if(totalSec<=0){clearInterval(timerID);doFinish();}else updateTimer();},1000);
+}
+function updateTimer(){
+  const h=Math.floor(totalSec/3600),m=Math.floor((totalSec%3600)/60),s=totalSec%60;
+  const el=document.getElementById('timer');
+  el.textContent=p(h)+':'+p(m)+':'+p(s);
+  el.className='timer-val'+(totalSec<600?' danger':totalSec<1800?' warn':'');
+}
+function p(n){return String(n).padStart(2,'0');}
+
+// ═══════════════════════════════════════
+// SIDEBAR
+// ═══════════════════════════════════════
+function buildSidebar(){
+  document.getElementById('sec-nav').innerHTML=SECS.map((s,i)=>`
+    <button class="sec-btn ${i===0?'active':''}" id="sb-${i}" onclick="renderSection(${i})">
+      <span>${i<7?'Q'+(i+1):i===7?'Q8A':'Q8B'}: ${s.title}</span>
+      <span class="sbadge">${s.marks}M</span>
+    </button>`).join('');
+}
+function updateGrid(){
+  const sec=SECS[curSec];
+  const count=sec.type==='match'?sec.colA.length:sec.questions.length;
+  document.getElementById('q-grid').innerHTML=Array.from({length:count},(_,i)=>{
+    const k=`${curSec}-${i}`;
+    const done=ANS[k]!==undefined&&ANS[k]!==null&&ANS[k]!==''&&!(Array.isArray(ANS[k])&&ANS[k].length===0);
+    return `<div class="q-dot ${done?'answered':''}" onclick="scrollQ(${i})">${i+1}</div>`;
+  }).join('');
+}
+function updateCount(){document.getElementById('ans-count').textContent=Object.values(ANS).filter(v=>v!==undefined&&v!==null&&v!==''&&!(Array.isArray(v)&&v.length===0)).length;}
+function scrollQ(i){const el=document.getElementById('qi-'+i);if(el)el.scrollIntoView({behavior:'smooth',block:'center'});}
+
+// ═══════════════════════════════════════
+// RENDER
+// ═══════════════════════════════════════
+function renderSection(idx){
+  curSec=idx;
+  document.querySelectorAll('.sec-btn').forEach((b,i)=>b.classList.toggle('active',i===idx));
+  updateGrid();
+  const sec=SECS[idx];
+  const lbl={fitb:'Fill in the Blanks',tf:'True or False','mcq-single':'Multiple Choice','mcq-double':'Multiple Choice','mcq-triple':'Multiple Choice',match:'Match the Following',short:'Answer Briefly',program:'Write a Program'}[sec.type];
+  const qlbl=idx<7?'Q'+(idx+1):idx===7?'Q8A':'Q8B';
+  let html=`<div class="sec-hdr"><div><div class="sec-tag">${qlbl} — ${lbl}</div><div class="sec-title">${sec.title}</div></div><div class="sec-mbadge">${sec.marks} Marks</div></div>`;
+  if(sec.note)html+=`<div class="sec-note">📌 ${sec.note}</div>`;
+  if(sec.type==='fitb')html+=bFITB(sec,idx);
+  else if(sec.type==='tf')html+=bTF(sec,idx);
+  else if(sec.type.startsWith('mcq'))html+=bMCQ(sec,idx);
+  else if(sec.type==='match')html+=bMatch(sec,idx);
+  else if(sec.type==='short')html+=bSA(sec,idx);
+  else if(sec.type==='program')html+=bProg(sec,idx);
+  html+=`<div class="nav-row">${idx>0?`<button class="nav-btn" onclick="renderSection(${idx-1})">← Previous</button>`:'<span></span>'}${idx<SECS.length-1?`<button class="nav-btn primary" onclick="renderSection(${idx+1})">Save & Next →</button>`:`<button class="nav-btn primary" onclick="doFinish()">✔ Submit Exam</button>`}</div>`;
+  const qa=document.getElementById('qarea');qa.innerHTML=html;qa.scrollTop=0;
+  restoreAns(idx);
+}
+
+// ═══ BUILDERS ═══
+function bFITB(sec,si){return`<table class="fitb-table"><thead><tr><th width="40">Sr.</th><th>Question</th><th width="200">Answer</th></tr></thead><tbody>${sec.questions.map((q,i)=>`<tr id="qi-${i}"><td><span class="qno">${i+1}</span></td><td>${q.q}</td><td><input class="fitb-input" id="fi-${si}-${i}" placeholder="Type…" oninput="saveA(${si},${i},this.value)"></td></tr>`).join('')}</tbody></table>`;}
+function bTF(sec,si){return`<div class="tf-list">${sec.questions.map((q,i)=>`<div class="tf-item" id="qi-${i}"><span class="qno">${i+1}</span><span class="tf-q">${q.q}</span><div class="tf-opts"><button class="tf-btn" id="tft-${si}-${i}" onclick="saveTF(${si},${i},true)">True</button><button class="tf-btn" id="tff-${si}-${i}" onclick="saveTF(${si},${i},false)">False</button></div></div>`).join('')}</div>`;}
+function saveTF(si,qi,val){saveA(si,qi,val);document.getElementById(`tft-${si}-${qi}`).className='tf-btn'+(val===true?' sel-t':'');document.getElementById(`tff-${si}-${qi}`).className='tf-btn'+(val===false?' sel-f':'');}
+function bMCQ(sec,si){const mode=sec.type.replace('mcq-',''),itype=mode==='single'?'radio':'checkbox';let h='';if(mode!=='single')h+=`<div class="multi-note">ℹ️ Select ${mode==='double'?'2':'3'} options per question</div>`;h+=`<div class="mcq-list">${sec.questions.map((q,i)=>`<div class="mcq-item" id="qi-${i}"><div class="mcq-q"><span class="mcq-qn">Q${i+1}.</span><span>${q.q}</span></div><div class="mcq-opts">${q.opts.map((o,oi)=>`<label class="mcq-opt"><input type="${itype}" name="m-${si}-${i}" value="${oi}" onchange="saveMCQ(${si},${i},'${mode}')"><span>${o}</span></label>`).join('')}</div></div>`).join('')}</div>`;return h;}
+function saveMCQ(si,qi,mode){const ins=document.querySelectorAll(`input[name="m-${si}-${qi}"]`);if(mode==='single'){ins.forEach(inp=>{inp.closest('.mcq-opt').classList.toggle('selected',inp.checked);if(inp.checked)saveA(si,qi,parseInt(inp.value));});}else{const sel=[];ins.forEach(inp=>{inp.closest('.mcq-opt').classList.toggle('selected',inp.checked);if(inp.checked)sel.push(parseInt(inp.value));});saveA(si,qi,sel);}}
+function bMatch(sec,si){return`<div class="match-wrap"><div class="match-col"><h4>Column A</h4>${sec.colA.map((item,i)=>`<div class="match-row" id="qi-${i}"><span class="mkey">${String.fromCharCode(65+i)}.</span><span>${item}</span><select class="m-sel" id="ms-${si}-${i}" onchange="saveA(${si},${i},this.value===''?null:parseInt(this.value))"><option value="">Select…</option>${sec.colB.map((b,bi)=>`<option value="${bi}">${b}</option>`).join('')}</select></div>`).join('')}</div><div class="match-col"><h4>Column B</h4>${sec.colB.map(b=>`<div class="match-row"><span>${b}</span></div>`).join('')}</div></div>`;}
+function bSA(sec,si){return`<div class="sa-list">${sec.questions.map((q,i)=>`<div class="sa-item" id="qi-${i}"><div class="sa-q"><span class="qno">${i+1}</span><span>${q.q}</span></div><textarea class="sa-ta" id="sa-${si}-${i}" placeholder="Write answer…" oninput="saveA(${si},${i},this.value)"></textarea></div>`).join('')}</div>`;}
+function bProg(sec,si){const lc=sec.lang==='html'?'#e44d26':'#f0db4f',ll=sec.lang==='html'?'🌐 HTML':'⚡ JavaScript';return sec.questions.map((q,i)=>`<div class="prog-item" id="qi-${i}"><div class="prog-hdr" onclick="pickQ(${si},${i})"><input type="radio" class="prog-radio" name="pr-${si}" id="pr-${si}-${i}" value="${i}" onchange="pickQ(${si},${i})"><label class="prog-q-text" for="pr-${si}-${i}"><strong style="color:var(--accent)">Option ${i+1}:</strong> ${q.q}</label></div><div class="prog-hints"><div class="prog-hint hint-b">💡 <strong>Hint:</strong> ${q.hint}</div><div class="prog-hint hint-g">📤 <strong>Output:</strong> ${q.output}</div></div><div class="editor-bar"><span class="editor-lang" style="color:${lc}">${ll} Editor</span><div class="editor-btns"><button class="ebtn ebtn-g" onclick="showModel(${si},${i})">📋 Model</button><button class="ebtn ebtn-r" onclick="clearProg(${si},${i})">🗑 Clear</button></div></div><textarea class="prog-ta" id="pt-${si}-${i}" placeholder="Write your ${sec.lang} code here…" oninput="saveProgA(${si},${i},this.value)" onkeydown="tabKey(event)" spellcheck="false"></textarea><div class="prog-marks"><span class="prog-mark">✍ Code Logic: 2 marks</span><span class="prog-mark">🔤 Syntax: 2 marks</span><span class="prog-mark">📄 Structure: 1 mark</span></div></div>${i<sec.questions.length-1?'<div class="prog-or"><span>OR</span></div>':''}`).join('');}
+function pickQ(si,qi){const r=document.getElementById(`pr-${si}-${qi}`);if(r)r.checked=true;ANS[`${si}-sel`]=qi;updateCount();}
+function saveProgA(si,qi,val){ANS[`${si}-${qi}`]=val;ANS[`${si}-sel`]=qi;const r=document.getElementById(`pr-${si}-${qi}`);if(r)r.checked=true;updateGrid();updateCount();}
+function clearProg(si,qi){const ta=document.getElementById(`pt-${si}-${qi}`);if(ta)ta.value='';ANS[`${si}-${qi}`]='';updateGrid();updateCount();}
+function tabKey(e){if(e.key==='Tab'){e.preventDefault();const t=e.target,s=t.selectionStart;t.value=t.value.substring(0,s)+'  '+t.value.substring(t.selectionEnd);t.selectionStart=t.selectionEnd=s+2;}}
+function showModel(si,qi){document.getElementById('model-content').textContent=SECS[si].questions[qi].model;document.getElementById('overlay').classList.add('show');}
+function closeModel(){document.getElementById('overlay').classList.remove('show');}
+
+// ═══ SAVE / RESTORE ═══
+function saveA(si,qi,val){ANS[`${si}-${qi}`]=val;updateGrid();updateCount();}
+function restoreAns(si){
+  const sec=SECS[si];
+  if(sec.type==='fitb'){sec.questions.forEach((_,i)=>{const el=document.getElementById(`fi-${si}-${i}`);if(el&&ANS[`${si}-${i}`]!==undefined)el.value=ANS[`${si}-${i}`];});}
+  else if(sec.type==='tf'){sec.questions.forEach((_,i)=>{const v=ANS[`${si}-${i}`];if(v!==undefined){document.getElementById(`tft-${si}-${i}`).className='tf-btn'+(v===true?' sel-t':'');document.getElementById(`tff-${si}-${i}`).className='tf-btn'+(v===false?' sel-f':'');}});}
+  else if(sec.type.startsWith('mcq')){sec.questions.forEach((_,i)=>{const v=ANS[`${si}-${i}`];if(v!==undefined&&v!==null){document.querySelectorAll(`input[name="m-${si}-${i}"]`).forEach(inp=>{const chk=Array.isArray(v)?v.includes(parseInt(inp.value)):v===parseInt(inp.value);inp.checked=chk;inp.closest('.mcq-opt').classList.toggle('selected',chk);});}});}
+  else if(sec.type==='match'){sec.colA.forEach((_,i)=>{const el=document.getElementById(`ms-${si}-${i}`);const v=ANS[`${si}-${i}`];if(el&&v!==undefined&&v!==null)el.value=v;});}
+  else if(sec.type==='short'){sec.questions.forEach((_,i)=>{const el=document.getElementById(`sa-${si}-${i}`);if(el&&ANS[`${si}-${i}`])el.value=ANS[`${si}-${i}`];});}
+  else if(sec.type==='program'){sec.questions.forEach((_,i)=>{const ta=document.getElementById(`pt-${si}-${i}`);if(ta&&ANS[`${si}-${i}`])ta.value=ANS[`${si}-${i}`];});const sel=ANS[`${si}-sel`];if(sel!==undefined){const r=document.getElementById(`pr-${si}-${sel}`);if(r)r.checked=true;}}
+}
+
+// ═══════════════════════════════════════
+// SUBMIT — single clean async function
+// ═══════════════════════════════════════
+let _finishing=false;
+async function doFinish(){
+  if(_finishing)return;
+  _finishing=true;
+  clearInterval(timerID);
+
+  // Score Q1
+  let s0=0,s0c=0,s0w=0,s0sk=0;
+  const d0=SECS[0].questions.map((q,i)=>{const g=(ANS[`0-${i}`]||'').trim().toLowerCase(),c=q.ans.toLowerCase(),sk=g==='',ok=!sk&&(g===c||g.includes(c)||(c.includes(g)&&g.length>=3));if(sk)s0sk++;else if(ok){s0++;s0c++;}else s0w++;return{q:q.q,given:ANS[`0-${i}`]||'',correct:q.ans,ok,skip:sk};});
+  // Score Q2
+  let s1=0,s1c=0,s1w=0,s1sk=0;
+  const d1=SECS[1].questions.map((q,i)=>{const g=ANS[`1-${i}`],sk=g===undefined,ok=!sk&&g===q.ans;if(sk)s1sk++;else if(ok){s1++;s1c++;}else s1w++;return{q:q.q,given:sk?'—':(g?'True':'False'),correct:q.ans?'True':'False',ok,skip:sk};});
+  // Score Q3
+  let s2=0,s2c=0,s2w=0,s2sk=0;
+  const d2=SECS[2].questions.map((q,i)=>{const g=ANS[`2-${i}`],sk=g===undefined||g===null,ok=!sk&&g===q.ans;if(sk)s2sk++;else if(ok){s2++;s2c++;}else s2w++;return{q:q.q,given:sk?'—':q.opts[g].replace(/<[^>]+>/g,''),correct:q.opts[q.ans].replace(/<[^>]+>/g,''),ok,skip:sk};});
+  // Score Q4
+  let s3=0,s3c=0,s3w=0,s3sk=0;
+  const d3=SECS[3].questions.map((q,i)=>{const g=ANS[`3-${i}`],sk=!g||(Array.isArray(g)&&!g.length),ok=!sk&&Array.isArray(g)&&g.length===2&&q.ans.every(x=>g.includes(x));if(sk)s3sk++;else if(ok){s3+=2;s3c++;}else s3w++;return{q:q.q,given:sk?'—':(Array.isArray(g)?g.map(x=>q.opts[x].replace(/<[^>]+>/g,'')).join(', '):'—'),correct:q.ans.map(x=>q.opts[x].replace(/<[^>]+>/g,'')).join(', '),ok,skip:sk};});
+  // Score Q5
+  let s4=0,s4c=0,s4w=0,s4sk=0;
+  const d4=SECS[4].questions.map((q,i)=>{const g=ANS[`4-${i}`],sk=!g||(Array.isArray(g)&&!g.length),ok=!sk&&Array.isArray(g)&&g.length===3&&q.ans.every(x=>g.includes(x));if(sk)s4sk++;else if(ok){s4+=2;s4c++;}else s4w++;return{q:q.q,given:sk?'—':(Array.isArray(g)?g.map(x=>q.opts[x]).join(', '):'—'),correct:q.ans.map(x=>q.opts[x]).join(', '),ok,skip:sk};});
+  // Score Q6
+  let s5=0,s5c=0,s5w=0,s5sk=0;
+  const d5=SECS[5].colA.map((item,i)=>{const g=ANS[`5-${i}`],sk=g===undefined||g===null||g==='',ok=!sk&&parseInt(g)===SECS[5].ans[i];if(sk)s5sk++;else if(ok){s5++;s5c++;}else s5w++;return{q:item,given:sk?'—':SECS[5].colB[parseInt(g)],correct:SECS[5].colB[SECS[5].ans[i]],ok,skip:sk};});
+
+  const q7att=SECS[6].questions.filter((_,i)=>ANS[`6-${i}`]&&ANS[`6-${i}`].trim()).length;
+  const q8aCode=(ANS[`7-${ANS['7-sel']}`]||'').trim();
+  const q8bCode=(ANS[`8-${ANS['8-sel']}`]||'').trim();
+
+  const total=s0+s1+s2+s3+s4+s5,totalC=s0c+s1c+s2c+s3c+s4c+s5c,totalW=s0w+s1w+s2w+s3w+s4w+s5w,totalSk=s0sk+s1sk+s2sk+s3sk+s4sk+s5sk;
+  const pct=Math.round((total/41)*100);
+  const grade=pct>=90?'O':pct>=80?'A+':pct>=70?'A':pct>=60?'B+':pct>=50?'B':pct>=40?'C':'F';
+  const gradeLabel={O:'Outstanding','A+':'Excellent',A:'Very Good','B+':'Good',B:'Above Average',C:'Average',F:'Needs Improvement'}[grade];
+  const col=pct>=60?'#2d7a3a':pct>=40?'#b7770d':'#c53030';
+  const bgCol=pct>=60?'var(--green-bg)':pct>=40?'var(--yellow-bg)':'var(--red-bg)';
+  const barGrad=pct>=60?'linear-gradient(90deg,#2d7a3a,#34d058)':pct>=40?'linear-gradient(90deg,#b7770d,#f0a500)':'linear-gradient(90deg,#c53030,#f85149)';
+
+  document.getElementById('exam').style.display='none';
+  document.getElementById('result').style.display='block';
+  window.scrollTo(0,0);
+
+  document.getElementById('res-num').textContent=total;document.getElementById('res-num').style.color=col;
+  document.getElementById('res-pct-lbl').textContent=pct+'%';document.getElementById('res-pct-lbl').style.color=col;
+  document.getElementById('res-pct').textContent=pct+'%';
+  document.getElementById('res-correct').textContent=totalC;
+  document.getElementById('res-wrong').textContent=totalW;
+  document.getElementById('res-skip').textContent=totalSk;
+  const gb=document.getElementById('res-grade');gb.textContent=grade;gb.style.background=bgCol;gb.style.color=col;
+  document.getElementById('res-grade-lbl').textContent=gradeLabel;
+
+  const mb=document.getElementById('main-bar');mb.style.background=barGrad;
+  document.getElementById('main-bar-txt').textContent=`${total}/41`;
+  setTimeout(()=>{mb.style.width=pct+'%';},200);
+
+  const aData=[{l:'Q1: Fill in Blanks',s:s0,m:10},{l:'Q2: True or False',s:s1,m:10},{l:'Q3: Single MCQ',s:s2,m:10},{l:'Q4: Double MCQ',s:s3,m:10},{l:'Q5: Triple MCQ',s:s4,m:6},{l:'Q6: Match',s:s5,m:5}];
+  document.getElementById('sec-bars').innerHTML=aData.map((d,idx)=>{const sp=Math.round((d.s/d.m)*100),sc=scol(sp),tc=sp>=60?'var(--green)':sp>=40?'var(--yellow)':'var(--red)';return`<div class="sbi"><div class="sbi-row"><span class="sbi-name">${d.l}</span><span class="sbi-score" style="color:${tc}">${d.s}/${d.m} <span style="font-size:11px;color:var(--muted)">(${sp}%)</span></span></div><div class="sbi-track"><div class="sbi-fill" id="sb${idx}" style="background:linear-gradient(90deg,${sc},${sp>=60?'#34d058':sp>=40?'#f0a500':'#f85149'})"></div></div></div>`;}).join('');
+  aData.forEach((d,idx)=>{const sp=Math.round((d.s/d.m)*100);setTimeout(()=>{const el=document.getElementById('sb'+idx);if(el)el.style.width=sp+'%';},300+idx*130);});
+
+  const allR=[{t:'Q1: Fill in Blanks',a:true,s:s0,m:10,c:s0c,w:s0w,sk:s0sk},{t:'Q2: True or False',a:true,s:s1,m:10,c:s1c,w:s1w,sk:s1sk},{t:'Q3: Single MCQ',a:true,s:s2,m:10,c:s2c,w:s2w,sk:s2sk},{t:'Q4: Double MCQ',a:true,s:s3,m:10,c:s3c,w:s3w,sk:s3sk},{t:'Q5: Triple MCQ',a:true,s:s4,m:6,c:s4c,w:s4w,sk:s4sk},{t:'Q6: Match',a:true,s:s5,m:5,c:s5c,w:s5w,sk:s5sk},{t:'Q7: Answer Briefly',a:false,m:10,att:q7att},{t:'Q8A: HTML Program',a:false,m:5,att:q8aCode?1:0},{t:'Q8B: JS Program',a:false,m:5,att:q8bCode?1:0}];
+  document.getElementById('smc-body').innerHTML=allR.map(r=>{const sp=r.a?Math.round((r.s/r.m)*100):0,cc=r.a?(sp>=60?'cg':sp>=40?'cy':'cr'):'cy';return`<tr><td style="font-weight:600">${r.t}</td><td><span class="tag ${r.a?'tag-a':'tag-m'}">${r.a?'Auto':'Manual'}</span></td><td style="font-family:'JetBrains Mono',monospace;font-weight:700;color:var(--muted)">${r.m}</td><td>${r.a?`<span class="chip ${cc}">${r.s}/${r.m}</span>`:`<span class="chip cy">${r.att} attempted</span>`}</td><td>${r.a?`<div class="bsm"><div class="bsmf" style="width:${sp}%;background:${scol(sp)}"></div></div>`:'<span style="font-size:11px;color:var(--muted)">Teacher eval</span>'}</td><td style="font-size:12px;color:var(--muted)">${r.a?`✓${r.c} ✗${r.w} –${r.sk}`:r.att?'✅ Done':'❌ Not done'}</td></tr>`;}).join('');
+  document.getElementById('smc-total').textContent=`${total}/41`;document.getElementById('smc-total').className=`chip ${pct>=60?'cg':pct>=40?'cy':'cr'}`;
+
+  const revData=[{t:'Q1: Fill in the Blanks',s:s0,m:10,c:s0c,w:s0w,sk:s0sk,d:d0},{t:'Q2: True or False',s:s1,m:10,c:s1c,w:s1w,sk:s1sk,d:d1},{t:'Q3: Single Correct MCQ',s:s2,m:10,c:s2c,w:s2w,sk:s2sk,d:d2},{t:'Q4: Double Correct MCQ',s:s3,m:10,c:s3c,w:s3w,sk:s3sk,d:d3},{t:'Q5: Triple Correct MCQ',s:s4,m:6,c:s4c,w:s4w,sk:s4sk,d:d4},{t:'Q6: Match the Following',s:s5,m:5,c:s5c,w:s5w,sk:s5sk,d:d5}];
+  document.getElementById('review-secs').innerHTML=revData.map((r,ri)=>{
+    const rows=r.d.map((d,qi)=>{const cls=d.skip?'skipped':d.ok?'correct':'wrong',badge=d.skip?'<span class="rq-badge bs">Skipped</span>':d.ok?'<span class="rq-badge bc">✓ Correct</span>':'<span class="rq-badge bw">✗ Wrong</span>',ans=d.skip?`<span class="ans-ok">Correct: ${d.correct}</span>`:d.ok?`<span class="ans-ok">✓ ${d.correct}</span>`:`<span class="ans-bad">Your: ${d.given}</span> | <span class="ans-ok">Correct: ${d.correct}</span>`;return`<div class="rq-row ${cls}"><div class="rq-num">${qi+1}</div><div><div class="rq-qt">${d.q.replace(/<[^>]+>/g,'')}</div><div class="rq-ans">${ans}</div></div>${badge}</div>`;}).join('');
+    return`<div class="rev-card"><div class="rev-hdr" onclick="toggleRev(${ri})"><h3>${r.t} <span style="font-weight:400;font-size:12px;color:var(--muted)">${r.s}/${r.m}</span></h3><span style="font-size:12px;color:var(--muted)">✓${r.c} ✗${r.w} –${r.sk} <span class="chev" id="chev-${ri}">▼</span></span></div><div class="rev-body" id="rev-${ri}">${rows}</div></div>`;
+  }).join('');
+  toggleRev(0);
+
+  // Save to leaderboard
+  const name=window._studentName||'Anonymous';
+  const scores=await saveLB(name,total,pct,grade);
+  renderLB('lb-r',scores,name,'lb-count-r');
+}
+
+function toggleRev(i){const b=document.getElementById('rev-'+i),c=document.getElementById('chev-'+i);if(!b)return;const o=b.classList.toggle('open');if(c)c.style.transform=o?'rotate(180deg)':'';}
+</script>
+</body>
+</html>
